@@ -1,45 +1,55 @@
+/* eslint-env node */
+/**
+ * Extends static app.json for EAS/Android: package name, SDK 35, R8, path aliases.
+ * Uses Expo's ({ config }) contract so app.json remains the source of truth.
+ */
 const fs = require('fs');
 const path = require('path');
 
-/**
- * Dynamic Expo config: Android SDK 35, R8/ProGuard, merges on top of app.json.
- */
-module.exports = ({ config }) => {
-  const rulesPath = path.join(__dirname, 'proguard-rules.pro');
-  const extraProguardRules = fs.existsSync(rulesPath) ? fs.readFileSync(rulesPath, 'utf8') : '';
+const proguardPath = path.join(__dirname, 'proguard-rules.pro');
+const extraProguardRules = fs.readFileSync(proguardPath, 'utf8');
 
-  const plugins = config.plugins || [];
-  const withoutBuildProps = plugins.filter(
-    (p) => !(Array.isArray(p) && p[0] === 'expo-build-properties')
+module.exports = ({ config }) => {
+  const basePlugins = (config.plugins || []).filter(
+    (p) => p !== 'expo-build-properties' && !(Array.isArray(p) && p[0] === 'expo-build-properties')
   );
+
+  const plugins = [
+    ...basePlugins,
+    [
+      'expo-build-properties',
+      {
+        android: {
+          compileSdkVersion: 35,
+          targetSdkVersion: 35,
+          buildToolsVersion: '35.0.0',
+          enableMinifyInReleaseBuilds: true,
+          enableShrinkResourcesInReleaseBuilds: true,
+          networkInspector: false,
+          extraProguardRules,
+        },
+      },
+    ],
+  ];
 
   return {
     ...config,
-    name: 'LimeCast',
-    slug: config.slug || 'lime-cast',
-    plugins: [
-      ...withoutBuildProps,
-      [
-        'expo-build-properties',
-        {
-          android: {
-            compileSdkVersion: 35,
-            targetSdkVersion: 35,
-            buildToolsVersion: '35.0.0',
-            minSdkVersion: 24,
-            enableMinifyInReleaseBuilds: true,
-            enableShrinkResourcesInReleaseBuilds: true,
-            extraProguardRules,
-            /** Reduces dev-oriented networking tooling in release pipelines */
-            networkInspector: false,
-          },
-        },
-      ],
-    ],
     android: {
       ...config.android,
       package: 'com.radiolimeltd.limecast',
-      versionCode: config.android?.versionCode ?? 1,
+      /** Increment for each Play Console upload. */
+      versionCode: 1,
+    },
+    plugins,
+    experiments: {
+      ...config.experiments,
+      tsconfigPaths: true,
+    },
+    extra: {
+      ...config.extra,
+      eas: {
+        ...config.extra?.eas,
+      },
     },
   };
 };

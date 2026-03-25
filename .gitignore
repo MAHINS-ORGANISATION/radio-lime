@@ -1,12 +1,15 @@
 # Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
 
-# IDE — omit Cursor metadata & IPC sockets (not app source)
+# IDE / agent (machine paths, sockets — never commit)
 .cursor/
 **/.cursor/**
+.vscode/
+**/.vscode/**
 .idea/
-*.code-workspace
-**/.vscode/**/*.sock
 **/*.sock
+**/*.socket
+*.log
+*.log.*
 
 # dependencies
 node_modules/
@@ -38,8 +41,23 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
-.env*.local
+# Env & secrets (templates like .env.example can be committed with !)
+.env
+.env.*
+!.env.example
+
+# Android: SDK path = username leak (prebuild / bare)
+local.properties
+**/local.properties
+
+# EAS / Play local credential files (if ever present in tree)
+credentials.json
+*.keystore
+*.jks.zip
+*.keystore.zip
+
+# Crash dumps / profiling (can embed paths)
+*.hprof
 
 # typescript
 *.tsbuildinfo

@@ -1,9 +1,9 @@
 import 'react-native-gesture-handler';
 
 import {
-  DarkTheme as NavigationDarkTheme,
-  DefaultTheme as NavigationDefaultTheme,
-  ThemeProvider,
+    DarkTheme as NavigationDarkTheme,
+    DefaultTheme as NavigationDefaultTheme,
+    ThemeProvider,
 } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
@@ -13,9 +13,9 @@ import { useEffect } from 'react';
 import 'react-native-reanimated';
 
 import {
-  DMSans_400Regular,
-  DMSans_500Medium,
-  DMSans_700Bold,
+    DMSans_400Regular,
+    DMSans_500Medium,
+    DMSans_700Bold,
 } from '@expo-google-fonts/dm-sans';
 import { Fraunces_600SemiBold, Fraunces_700Bold } from '@expo-google-fonts/fraunces';
 

@@ -1,5 +1,5 @@
-# LimeCast (com.radiolimeltd.limecast) — appended via expo-build-properties extraProguardRules
-# R8 full mode; keep rules required for React Native / Hermes / Expo native bridges.
+# LimeCast (com.radiolimeltd.limecast) — R8 / ProGuard append rules for release minify.
+# Applied via expo-build-properties `android.extraProguardRules`.
 
 # --- React Native ---
 -keep,allowobfuscation @interface com.facebook.proguard.annotations.DoNotStrip
@@ -8,35 +8,42 @@
 -keepclassmembers class * {
     @com.facebook.proguard.annotations.DoNotStrip *;
 }
--keepclassmembers @com.facebook.proguard.annotations.KeepGettersAndSetters class * {
-  void set*(***);
-  *** get*();
+-keepclassmembers class * {
+    @com.facebook.common.internal.DoNotStrip *;
 }
-
--keep class * implements com.facebook.react.bridge.JavaScriptModule { *; }
--keep class * implements com.facebook.react.bridge.NativeModule { *; }
--keepclassmembers,includedescriptorclasses class * { native <methods>; }
--keepclassmembers class * { @com.facebook.react.uimanager.UIProp <fields>; }
--keepclassmembers class * { @com.facebook.react.uimanager.annotations.ReactProp <methods>; }
--keepclassmembers class * { @com.facebook.react.uimanager.annotations.ReactPropGroup <methods>; }
-
--dontwarn com.facebook.react.**
--keep,includedescriptorclasses class com.facebook.react.turbomodule.** { *; }
+-keep class com.facebook.react.turbomodule.** { *; }
 -keep class com.facebook.react.bridge.** { *; }
+-keep class com.facebook.react.uimanager.** { *; }
 
-# Hermes / JNI
+# --- Hermes ---
+-keep class com.facebook.hermes.unicode.** { *; }
 -keep class com.facebook.jni.** { *; }
 
 # --- Expo modules ---
+-keep class expo.modules.** { *; }
 -keepclassmembers class * {
   @expo.modules.core.interfaces.DoNotStrip *;
 }
 -keep @expo.modules.core.interfaces.DoNotStrip class *
--keepclassmembers class * {
-  @expo.modules.kotlin.views.ExpoView <methods>;
-}
--dontwarn expo.modules.**
 
-# OkHttp / common RN stack (warnings only)
+# --- Reanimated & worklets ---
+-keep class com.swmansion.reanimated.** { *; }
+-keep class com.swmansion.worklets.** { *; }
+
+# --- Gesture handler ---
+-keep class com.swmansion.gesturehandler.** { *; }
+
+# --- App ---
+-keep class com.radiolimeltd.limecast.** { *; }
+
+# --- OkHttp / Okio (RN networking) ---
 -dontwarn okhttp3.**
 -dontwarn okio.**
+
+# --- AndroidX ---
+-keep class androidx.** { *; }
+-dontwarn androidx.**
+
+# Stack traces (optional; remove -keepattributes LineNumberTable for smaller APK)
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile

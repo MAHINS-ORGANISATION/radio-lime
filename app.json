@@ -12,8 +12,6 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "com.radiolimeltd.limecast",
-      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/logo.png",
@@ -55,8 +53,13 @@
     ],
     "experiments": {
       "typedRoutes": true,
-      "reactCompiler": true,
-      "tsconfigPaths": true
+      "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "3e2103af-d5d0-4cc1-b3cc-82b08647ec5a"
+      },
+      "router": {}
     }
   }
 }

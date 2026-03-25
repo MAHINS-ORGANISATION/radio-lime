@@ -1,19 +1,10 @@
 module.exports = function (api) {
-  api.cache(true);
-  const isProd = api.env('production');
+  try {
+    api.cache(true);
+  } catch {
+    // Metro's transform worker may pre-configure caching in some code paths
+  }
   return {
     presets: ['babel-preset-expo'],
-    plugins: [
-      [
-        'module-resolver',
-        {
-          root: ['.'],
-          alias: { '@': '.' },
-          extensions: ['.ios.js', '.android.js', '.js', '.jsx', '.json', '.ts', '.tsx'],
-        },
-      ],
-      ...(isProd ? [['transform-remove-console', { exclude: ['error', 'warn'] }]] : []),
-      'react-native-reanimated/plugin',
-    ],
   };
 };

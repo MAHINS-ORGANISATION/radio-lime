@@ -1,29 +1,39 @@
-# Keep EAS archives free of IDE metadata, sockets, and local-only files.
+# Files and folders excluded from the EAS Build upload archive (in addition to .gitignore).
 
-# Cursor / VS Code (including IPC sockets that must not ship)
+# Cursor / IDE — avoid agent sockets, workspaces, and local machine paths in the tarball
 .cursor/
 **/.cursor/**
 .vscode/
 **/.vscode/**
-*.code-workspace
-**/*.sock
-
-# Other IDEs
 .idea/
 
-# Git (EAS uploads from working tree; avoid nested .git if present)
-.git/
-
-# Local env / secrets
-.env
-.env.*
-!.env.example
-
-# Logs and debug artifacts
+# Sockets and local logs (never needed on EAS workers)
+**/*.sock
+**/*.socket
+*.log
+*.log.*
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-*.log
 
-# macOS
+# Env / machine-specific (never ship to EAS)
+.env
+.env.*
+!.env.example
+**/local.properties
+credentials.json
+*.hprof
+
+# OS / editor noise
 .DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Optional local credentials (never upload)
+*.jks
+*.keystore
+
+# Docs that are not required to build (optional — remove line if you want them uploaded)
+# EAS_BUILD_ERRORS.md

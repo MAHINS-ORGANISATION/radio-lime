@@ -1,50 +1,57 @@
-# Welcome to your Expo app 👋
+# Radio Lime (LimeCast)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Studio companion app for **RADIOLIME LTD**, built with [Expo](https://expo.dev) (SDK 54), React Native, and [Expo Router](https://docs.expo.dev/router/introduction/). Android package: `com.radiolimeltd.limecast`.
 
-## Get started
+## Repository
 
-1. Install dependencies
+Source of truth for this codebase: **[MAHINS-ORGANISATION / radio-lime](https://github.com/MAHINS-ORGANISATION/radio-lime)**.
 
-   ```bash
-   npm install
-   ```
+## Requirements
 
-2. Start the app
+- Node.js (LTS recommended)
+- npm
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Quick start
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Use the Expo CLI prompts to open Android, iOS, or web. For device testing, follow [Expo’s workflow docs](https://docs.expo.dev/workflow/overview/).
 
-## Learn more
+## Scripts
 
-To learn more about developing your project with Expo, look at the following resources:
+| Command | Description |
+|--------|-------------|
+| `npm start` | Start the Expo dev server |
+| `npm run android` | Start with Android target |
+| `npm run ios` | Start with iOS target |
+| `npm run web` | Start for web |
+| `npm run lint` | Run ESLint |
+| `npm run eas:android` | EAS production Android build (requires [EAS CLI](https://docs.expo.dev/build/setup/) and Expo account) |
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Project layout
 
-## Join the community
+- `app/` — file-based routes (screens, tabs, onboarding)
+- `components/` — shared UI
+- `constants/` — copy, theme, and static assets mapping
+- `lib/` — storage helpers, PDF generation
+- `app.config.js` — dynamic Expo config (Android package, SDK 35, ProGuard)
+- `eas.json` — EAS build profiles
 
-Join our community of developers creating universal apps.
+## Security and signing
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Do **not** commit keystores, Play service account JSON, or `credentials.json`. Archives such as `*.jks.zip` are listed in `.gitignore`. Store signing material in EAS credentials or a secure secret manager.
+
+## Store and policy copy
+
+Markdown drafts for Play Console and policies live in the repo root (`LimeCast_*.md`). Regenerate or edit them before publication if features change.
+
+## Contributing
+
+Use feature branches, keep commits focused, and run `npm run lint` before opening a pull request. Follow the organization’s review and access policies.
+
+## License
+
+Copyright is held by the publishing organization. All rights reserved unless the organization adds an explicit open-source license.
