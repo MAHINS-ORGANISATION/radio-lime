@@ -42,7 +42,7 @@ Use the Expo CLI prompts to open Android, iOS, or web. For device testing, follo
 
 ## Security and signing
 
-Do **not** commit keystores, Play service account JSON, or `credentials.json`. Archives such as `*.jks.zip` are listed in `.gitignore`. Store signing material in EAS credentials or a secure secret manager.
+This repository may include a packaged keystore archive for organization backup (`@radiolime__lime-cast.jks.zip`). **Treat it as highly sensitive:** use a **private** repository, limit org/repo access, and never fork or mirror publicly. Prefer [EAS credentials](https://docs.expo.dev/app-signing/app-credentials/) or a dedicated secrets store for production signing. Rotate keys if the archive is ever exposed. Do not commit Play service account JSON or ad-hoc `credentials.json` unless your org explicitly approves and secures the repo.
 
 ## Store and policy copy
 

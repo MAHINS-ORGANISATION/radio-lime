@@ -53,8 +53,6 @@ local.properties
 # EAS / Play local credential files (if ever present in tree)
 credentials.json
 *.keystore
-*.jks.zip
-*.keystore.zip
 
 # Crash dumps / profiling (can embed paths)
 *.hprof
