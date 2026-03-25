@@ -1,0 +1,29 @@
+# Keep EAS archives free of IDE metadata, sockets, and local-only files.
+
+# Cursor / VS Code (including IPC sockets that must not ship)
+.cursor/
+**/.cursor/**
+.vscode/
+**/.vscode/**
+*.code-workspace
+**/*.sock
+
+# Other IDEs
+.idea/
+
+# Git (EAS uploads from working tree; avoid nested .git if present)
+.git/
+
+# Local env / secrets
+.env
+.env.*
+!.env.example
+
+# Logs and debug artifacts
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# macOS
+.DS_Store
